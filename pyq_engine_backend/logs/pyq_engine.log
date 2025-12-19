@@ -1,0 +1,1 @@
+2025-12-19 18:01:58,181 - pyq_engine - WARNING - Tesseract not found. Please install Tesseract and/or set TESSERACT_PATH in your settings. OCR will be disabled.

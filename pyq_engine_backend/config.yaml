@@ -1,0 +1,76 @@
+app:
+  name: "PYQ Engine"
+  version: "1.0.0"
+  description: "Automated Previous Year Question Paper Analysis System"
+  
+database:
+  driver: "sqlite"
+  name: "pyq_engine"
+  pool_size: 10
+  max_overflow: 20
+  
+paths:
+  raw_pdfs: "data/raw_pdfs"
+  extracted_text: "data/extracted_text"
+  parsed_questions: "data/parsed_questions"
+  metadata: "data/metadata"
+  models: "data/models"
+  
+scraping:
+  timeout: 30
+  max_retries: 3
+  delay: 1
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  
+pdf_processing:
+  use_ocr: true
+  ocr_languages: ["eng", "tel", "hin"]
+  min_text_length: 100
+  max_pages: 50
+  
+parsing:
+  question_patterns:
+    - "Q\.?\s*\d+"
+    - "Question\s*\d+"
+    - "\d+[\.\)]"
+  marks_patterns:
+    - "\((\d+)\s*[Mm]arks?\)"
+    - "\[(\d+)\s*[Mm]arks?\]"
+  section_patterns:
+    - "SECTION\s*[A-Z]"
+    - "PART\s*[A-Z]"
+    
+classification:
+  difficulty:
+    easy_keywords: ["define", "state", "list", "name", "what is"]
+    medium_keywords: ["explain", "describe", "discuss", "compare"]
+    hard_keywords: ["prove", "derive", "analyze", "evaluate", "design"]
+  topics:
+    default_topics: ["Introduction", "Basics", "Advanced", "Applications"]
+    
+prediction:
+  recency_weight: 0.3
+  frequency_weight: 0.4
+  difficulty_weight: 0.1
+  marks_weight: 0.2
+  min_confidence: 0.6
+  
+api:
+  rate_limit: "100/minute"
+  cors_origins: ["*"]
+  docs_enabled: true
+  debug: true
+  
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/pyq_engine.log"
+  
+web:
+  title: "PYQ Engine"
+  theme: "light"
+  features:
+    - "search"
+    - "predictions"
+    - "model_papers"
+    - "analytics"

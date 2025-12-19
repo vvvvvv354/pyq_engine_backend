@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  pyq-engine:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - DATABASE_URL=sqlite:///./data/database/pyq_engine.db
+      - DEBUG=False
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  # Add Redis for caching if needed
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+volumes:
+  redis-data:
